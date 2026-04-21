@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Wevion — Piano di Lancio 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --black: #0F0F0F;
+  --white: #FFFFFF;
+  --gray: #6B6B6B;
+  --rule: #E4E4E0;
+  --bg: #F8F7F3;
+  --blue: #1A52A0;
+  --blue-light: #EBF1FB;
+  --green: #1A6E52;
+  --green-light: #E8F5EF;
+  --amber: #8A5800;
+  --amber-light: #FBF3E3;
+  --purple: #4A3BAA;
+  --purple-light: #EEECFD;
+  --red: #8A2020;
+  --red-light: #FAEAEA;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--black);
+  font-size: 11px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.doc {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--white);
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 56px 64px;
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(26,82,160,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-logo { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.cover-tag { font-size: 11px; color: rgba(255,255,255,0.4); }
+.cover-main { padding: 40px 0; }
+.cover-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6B9FE0; margin-bottom: 20px; }
+.cover-title { font-size: 52px; font-weight: 700; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 24px; }
+.cover-title span { color: #6B9FE0; }
+.cover-desc { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 520px; line-height: 1.7; margin-bottom: 40px; }
+.cover-stats { display: flex; gap: 40px; }
+.cover-stat-val { font-size: 28px; font-weight: 700; color: var(--white); }
+.cover-stat-lab { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.cover-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+.cover-bottom-l { font-size: 10px; color: rgba(255,255,255,0.3); }
+.toc { display: flex; flex-direction: column; gap: 3px; }
+.toc-item { display: flex; align-items: center; gap: 12px; font-size: 10px; color: rgba(255,255,255,0.4); }
+.toc-num { font-family: 'DM Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.2); width: 20px; }
+.toc-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+.toc-title { color: rgba(255,255,255,0.5); }
+
+/* ── PAGE ── */
+.page {
+  padding: 56px 64px;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.page + .page { border-top: 3px solid var(--black); }
+
+/* ── CHAPTER HEADER ── */
+.chapter-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--black);
+}
+.chapter-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray);
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+.chapter-titles {}
+.chapter-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+.chapter-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.15; }
+
+/* ── SECTION ── */
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 10px;
+  margin-top: 28px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-label:first-child { margin-top: 0; }
+
+/* ── KPI STRIP ── */
+.kpi-strip {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0 24px;
+}
+.kpi-strip.col2 { grid-template-columns: repeat(2,1fr); }
+.kpi-strip.col3 { grid-template-columns: repeat(3,1fr); }
+.kpi-strip.col4 { grid-template-columns: repeat(4,1fr); }
+.kpi {
+  background: var(--white);
+  padding: 16px 18px;
+}
+.kpi.blue   { background: var(--blue-light); }
+.kpi.green  { background: var(--green-light); }
+.kpi.amber  { background: var(--amber-light); }
+.kpi.purple { background: var(--purple-light); }
+.kpi.red    { background: var(--red-light); }
+.kpi.dark   { background: var(--black); }
+.kpi-label  { font-size: 9px; color: var(--gray); margin-bottom: 5px; line-height: 1.3; }
+.kpi-value  { font-size: 20px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+.kpi-note   { font-size: 9px; color: var(--gray); line-height: 1.3; }
+.kpi.blue   .kpi-value { color: var(--blue); }
+.kpi.green  .kpi-value { color: var(--green); }
+.kpi.amber  .kpi-value { color: var(--amber); }
+.kpi.purple .kpi-value { color: var(--purple); }
+.kpi.red    .kpi-value { color: var(--red); }
+.kpi.dark   .kpi-label, .kpi.dark .kpi-note { color: rgba(255,255,255,0.4); }
+.kpi.dark   .kpi-value { color: var(--white); }
+
+/* ── BODY TEXT ── */
+p { font-size: 11px; line-height: 1.7; color: #333; margin-bottom: 10px; text-align: justify; }
+p:last-child { margin-bottom: 0; }
+p strong { font-weight: 600; color: var(--black); }
+
+/* ── BULLET LIST ── */
+.bullets { list-style: none; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+.bullets li { display: flex; gap: 10px; font-size: 11px; color: #333; line-height: 1.6; }
+.bullets li::before { content: '→'; font-weight: 600; color: var(--gray); flex-shrink: 0; font-size: 10px; padding-top: 2px; }
+
+/* ── INSIGHT BOX ── */
+.insight {
+  display: flex;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.insight-bar { width: 4px; flex-shrink: 0; }
+.insight-body { padding: 14px 16px; font-size: 11px; line-height: 1.7; flex: 1; }
+.insight.blue  .insight-bar { background: var(--blue); }
+.insight.blue  .insight-body { background: var(--blue-light); color: #0C2E59; }
+.insight.green .insight-bar { background: var(--green); }
+.insight.green .insight-body { background: var(--green-light); color: #064D38; }
+.insight.amber .insight-bar { background: var(--amber); }
+.insight.amber .insight-body { background: var(--amber-light); color: #5A3800; }
+.insight.purple .insight-bar { background: var(--purple); }
+.insight.purple .insight-body { background: var(--purple-light); color: #2A2070; }
+
+/* ── QUOTE ── */
+.blockquote {
+  border-left: 3px solid var(--rule);
+  padding: 10px 16px;
+  margin: 12px 0;
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 11px;
+  color: #555;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ── PHASE HEADER ── */
+.phase {
+  display: flex;
+  align-items: stretch;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.phase-num {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.phase-content { padding: 14px 18px; flex: 1; }
+.phase-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.phase-sub   { font-size: 10px; color: rgba(255,255,255,0.65); }
+.phase.blue  .phase-num, .phase.blue  .phase-content { background: var(--blue); }
+.phase.green .phase-num, .phase.green .phase-content { background: var(--green); }
+.phase.amber .phase-num, .phase.amber .phase-content { background: var(--amber); }
+.phase.purple .phase-num, .phase.purple .phase-content { background: var(--purple); }
+
+/* ── TABLE ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  margin: 12px 0 20px;
+}
+.data-table th {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-align: left;
+  padding: 0 8px 8px 0;
+  border-bottom: 1.5px solid var(--black);
+}
+.data-table td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  color: #333;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table .total td { font-weight: 700; color: var(--black); border-top: 1.5px solid var(--black); border-bottom: none; }
+.td-right { text-align: right; }
+.td-bold { font-weight: 700; color: var(--black); }
+.td-green { color: var(--green); font-weight: 600; }
+.td-red   { color: var(--red); font-weight: 600; }
+.td-blue  { color: var(--blue); font-weight: 600; }
+.pill {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.pill.green { background: var(--green-light); color: var(--green); }
+.pill.red   { background: var(--red-light);   color: var(--red); }
+.pill.amber { background: var(--amber-light); color: var(--amber); }
+.pill.gray  { background: var(--bg); color: var(--gray); }
+
+/* ── VP BOX ── */
+.vp-box {
+  border: 2px solid var(--blue);
+  border-radius: 10px;
+  padding: 24px 28px;
+  text-align: center;
+  background: var(--blue-light);
+  margin: 16px 0;
+}
+.vp-box p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── 2-COL GRID ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 20px; }
+.col-box {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--white);
+}
+.col-box-title { font-size: 10px; font-weight: 700; color: var(--black); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── ACTION STEP ── */
+.action-step {
+  display: flex;
+  gap: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid var(--rule);
+}
+.action-num {
+  width: 48px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.action-content { padding: 16px 18px; background: var(--white); flex: 1; }
+.action-title { font-size: 11.5px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+.action-body { font-size: 11px; color: #444; line-height: 1.6; text-align: justify; }
+
+/* ── FOOTER ── */
+.page-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--gray);
+}
+
+/* ── CLOSING ── */
+.closing {
+  background: var(--black);
+  color: var(--white);
+  padding: 48px 64px;
+  text-align: center;
+}
+.closing-quote {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.8);
+  max-width: 560px;
+  margin: 0 auto 24px;
+  font-style: italic;
+}
+.closing-attr { font-size: 10px; color: rgba(255,255,255,0.3); }
+
+/* ══════════════════════════════ PRINT ══════════════════════════════ */
+@media print {
+  @page { size: A4; margin: 12mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { font-size: 10px; }
+
+  .cover { min-height: auto; padding: 40px 48px 36px; break-after: page; }
+  .cover::before { display: none; }
+  .cover-title { font-size: 38px; }
+  .cover-desc  { font-size: 12px; margin-bottom: 28px; }
+
+  .page { padding: 32px 48px; }
+  .page + .page { break-before: page; }
+
+  .chapter-header { margin-bottom: 20px; padding-bottom: 16px; }
+  .chapter-title  { font-size: 20px; }
+
+  .kpi-strip { margin: 10px 0 16px; }
+  .kpi       { padding: 11px 13px; }
+  .kpi-value { font-size: 16px; }
+
+  .section-label { margin-top: 18px; }
+  .insight       { margin: 10px 0; }
+  .insight .insight-body { padding: 10px 13px; font-size: 10px; }
+
+  p { font-size: 10px; line-height: 1.6; margin-bottom: 7px; }
+  .bullets li { font-size: 10px; }
+
+  .phase { margin-bottom: 14px; }
+  .phase-num { width: 44px; font-size: 18px; }
+  .phase-content { padding: 10px 14px; }
+
+  .data-table { font-size: 9.5px; }
+  .data-table td { padding: 5px 6px 5px 0; }
+
+  .vp-box p { font-size: 12px; }
+  .vp-box   { padding: 18px 22px; margin: 12px 0; }
+
+  .action-step  { margin-bottom: 10px; }
+  .action-num   { width: 40px; font-size: 16px; }
+  .action-content { padding: 12px 14px; }
+
+  .closing { padding: 32px 48px; break-before: avoid; }
+  .closing-quote { font-size: 13px; }
+
+  .kpi-strip, .insight, .phase, .action-step, .data-table, .vp-box, .two-col {
+    break-inside: avoid;
+  }
+  .section-label { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">Wevion</div>
+    <div class="cover-tag">Documento riservato · Aprile 2026</div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-eyebrow">Piano di Lancio Strategico</div>
+    <h1 class="cover-title">Da beta a<br><span>100 clienti</span><br>paganti.</h1>
+    <p class="cover-desc">Dall'excursus storico di Notion e ClickUp alle strategie concrete per portare Wevion al lancio. Come i colossi hanno fatto, cosa ha fatto il tuo competitor diretto, e cosa devi fare tu — passo per passo.</p>
+    <div class="cover-stats">
+      <div><div class="cover-stat-val">8</div><div class="cover-stat-lab">capitoli</div></div>
+      <div><div class="cover-stat-val">€5K</div><div class="cover-stat-lab">budget ottimizzato</div></div>
+      <div><div class="cover-stat-val">16</div><div class="cover-stat-lab">settimane di piano</div></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-bottom-l">Meta Ads Multi-Account Platform · wevion.ai</div>
+    <div class="toc">
+      <div class="toc-item"><span class="toc-num">01</span><span class="toc-title">Notion — da 0 a $10 miliardi</span></div>
+      <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">ClickUp — da $0 a $20M ARR</span></div>
+      <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">Revealbot — il competitor diretto</span></div>
+      <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">Il mercato e il vantaggio Wevion</span></div>
+      <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">Fase 1 — Pre-lancio (sett. 1–4)</span></div>
+      <div class="toc-item"><span class="toc-num">06</span><span class="toc-title">Fase 2 — Lancio (sett. 5–8)</span></div>
+      <div class="toc-item"><span class="toc-num">07</span><span class="toc-title">Fase 3 — Post-lancio (sett. 9–16)</span></div>
+      <div class="toc-item"><span class="toc-num">08</span><span class="toc-title">Budget €5K + 3 cose da fare subito</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 01 — NOTION ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Excursus storico</div>
+      <div class="chapter-title">Notion — da 0 a $10 miliardi<br>con zero paid ads</div>
+    </div>
+  </div>
+
+  <p>Notion nasce nel 2013 come strumento di produttività all-in-one. Il primo lancio, Notion 1.0, vince il <strong>primo posto su Product Hunt nel 2016</strong>. Ma il vero decollo arriva nel 2018 con Notion 2.0 — di nuovo #1 su Product Hunt — quando con soli 10 dipendenti raggiungono 1 milione di utenti attivi. La strategia è quasi l'opposto di quella classica: nessun team di vendita, quasi zero paid ads, tutto sulla forza del prodotto e della community.</p>
+
+  <div class="kpi-strip col4">
+    <div class="kpi blue"><div class="kpi-label">Valutazione attuale</div><div class="kpi-value">$10 Mld</div><div class="kpi-note">post Series C 2021</div></div>
+    <div class="kpi green"><div class="kpi-label">Utenti attivi</div><div class="kpi-value">30M+</div><div class="kpi-note">di cui 4M paganti</div></div>
+    <div class="kpi amber"><div class="kpi-label">Paid ads sul traffico</div><div class="kpi-value">&lt;5%</div><div class="kpi-note">oltre 90% organico</div></div>
+    <div class="kpi"><div class="kpi-label">Dipendenti al lancio</div><div class="kpi-value">10</div><div class="kpi-note">con 1M utenti</div></div>
+  </div>
+
+  <div class="section-label">I tre pilastri della crescita di Notion</div>
+  <ul class="bullets">
+    <li><strong>Product Hunt come trampolino.</strong> Entrambi i lanci principali (2016 e 2018) preparati con cura maniacale. Notion 2.0 ha ottenuto oltre 6.000 upvote — ancora tra i post più votati di sempre sulla piattaforma.</li>
+    <li><strong>Template come motore di acquisizione.</strong> Al lancio avevano 30 template prodotte internamente. Abbassano la barriera di ingresso, mostrano il valore del prodotto immediatamente e creano contenuto che altri condividono e linkano.</li>
+    <li><strong>Community come distribuzione.</strong> Il team notò utenti che parlavano spontaneamente di Notion su Twitter. Camille Ricketts, prima dipendente marketing, lanciò il programma ambassador "Notion Pros" — una landing page semplice che ricevette 400 candidature il primo giorno. Uno degli ambassador gestiva già un sito fan con 80.000 visite mensili.</li>
+  </ul>
+
+  <div class="insight blue">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>La lezione chiave di Notion:</strong> non hai bisogno di un budget pubblicitario enorme. Hai bisogno di un prodotto che le persone vogliono mostrare agli altri e di una community che lo amplifichi. Il product-led growth funziona quando il prodotto stesso diventa il canale di distribuzione.</div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>01 / Notion</span></div>
+</div>
+
+<!-- ══════════ 02 — CLICKUP ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Excursus storico</div>
+      <div class="chapter-title">ClickUp — da $0 a $20M ARR<br>in 2 anni senza venture capital</div>
+    </div>
+  </div>
+
+  <p>ClickUp nasce nel 2017 a San Diego. Il founder Zeb Evans investe <strong>2,5 milioni di dollari propri</strong>. Per i primi tre anni cresce quasi esclusivamente tramite passaparola, senza funding esterno. Il primo cliente pagante arriva a novembre 2017. In un mercato ultra-competitivo dominato da Asana, Trello e Monday — ClickUp decide di non giocare secondo le loro regole.</p>
+
+  <div class="kpi-strip col4">
+    <div class="kpi green"><div class="kpi-label">ARR dopo 2 anni</div><div class="kpi-value">$20M</div><div class="kpi-note">zero VC, bootstrap</div></div>
+    <div class="kpi blue"><div class="kpi-label">Valutazione 2024</div><div class="kpi-value">$4 Mld+</div><div class="kpi-note">10M utenti worldwide</div></div>
+    <div class="kpi amber"><div class="kpi-label">Revenue 2022</div><div class="kpi-value">$150M</div><div class="kpi-note">da $1M nel 2018</div></div>
+    <div class="kpi"><div class="kpi-label">Clienti al 2020</div><div class="kpi-value">100K</div><div class="kpi-note">prima del Series A</div></div>
+  </div>
+
+  <div class="section-label">Le 4 mosse vincenti di ClickUp</div>
+  <ul class="bullets">
+    <li><strong>Brand consumer, non B2B.</strong> ClickUp si posizionò come brand consumer invece che B2B. Si batté direttamente contro Asana e Trello invece di cercare di coesistere nella loro ombra. Non seguì nessun playbook classico del SaaS.</li>
+    <li><strong>Value proposition brutalmente semplice.</strong> "Una sola app per sostituirle tutte e farti risparmiare un giorno a settimana." Il cliente capisce in 5 secondi. Questa semplicità è stata il vero motore di crescita virale.</li>
+    <li><strong>Iterazione velocissima.</strong> Ogni venerdì per anni hanno rilasciato una nuova versione del prodotto. La filosofia: il progresso conta più della perfezione. Questo creava un senso di movimento costante che fidelizzava gli utenti e generava conversazioni organiche.</li>
+    <li><strong>Freemium con limiti di utilizzo, non di funzionalità.</strong> Non bloccavano le feature dietro un paywall subito — lasciavano gli utenti usare tutto liberamente fino ai limiti di utilizzo. L'utente si innamorava del prodotto e pagava volentieri quando raggiungeva il limite.</li>
+  </ul>
+
+  <div class="insight green">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>La lezione chiave di ClickUp:</strong> non competere nella stessa categoria dei tuoi competitor — posizionati come il loro sostituto. Sii aggressivo, sii diretto, sii semplice. Il paid marketing funziona bene <em>solo dopo</em> aver trovato il messaggio che converte organicamente.</div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>02 / ClickUp</span></div>
+</div>
+
+<!-- ══════════ 03 — REVEALBOT ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Il competitor diretto</div>
+      <div class="chapter-title">Revealbot (Bïrch) — come è<br>cresciuto e dove Wevion lo batte</div>
+    </div>
+  </div>
+
+  <p>Revealbot (oggi Bïrch) è il competitor più simile a Wevion per target e funzionalità: automazione campagne Meta, bulk creation, rule engine. Studiarne la crescita è prezioso perché operano nello stesso mercato e hanno già validato che esiste una domanda pagante per questi strumenti.</p>
+
+  <div class="kpi-strip col3">
+    <div class="kpi"><div class="kpi-label">Pricing base</div><div class="kpi-value">$99/mese</div><div class="kpi-note">fino a $10K spend</div></div>
+    <div class="kpi"><div class="kpi-label">Posizionamento</div><div class="kpi-value">Multi-platform</div><div class="kpi-note">Meta + Google + Snap + TikTok</div></div>
+    <div class="kpi green"><div class="kpi-label">Gap che Wevion colma</div><div class="kpi-value">Multi-BM</div><div class="kpi-note">Revealbot non gestisce più BM</div></div>
+  </div>
+
+  <div class="section-label">Come Revealbot è cresciuto — le 3 mosse chiave</div>
+  <ul class="bullets">
+    <li><strong>Product Hunt come primo motore.</strong> Quando Revealbot lanciò su Product Hunt generò molto buzz mediatico e fu rilevato da influencer nel mondo del media buying e degli affiliati. Non solo generò crescita di revenue, ma portò backlink preziosi al dominio che alimentarono la SEO per anni.</li>
+    <li><strong>SEO competitiva aggressiva.</strong> Revealbot costruì 6 pagine dedicate ai competitor — una per ciascuno — più una homepage comparativa. Target keyword: "[competitor] alternative" e "Revealbot vs [competitor]". Queste pagine sono diventate uno dei principali generatori di signup organici.</li>
+    <li><strong>Redesign orientato alla conversione.</strong> Dopo aver generato traffico SEO, Revealbot ridisegnò l'homepage con headline chiare e value-driven. Il traffico organico esistente si convertì in trial grazie a messaggi più precisi sul problema risolto.</li>
+  </ul>
+
+  <div class="section-label">Wevion vs Revealbot — confronto diretto</div>
+  <table class="data-table">
+    <thead><tr><th style="width:36%">Funzionalità</th><th style="width:32%;text-align:center">Revealbot / Bïrch</th><th style="width:32%;text-align:center">Wevion</th></tr></thead>
+    <tbody>
+      <tr><td>Gestione Multi-BM nativa</td><td style="text-align:center"><span class="pill red">❌ No</span></td><td style="text-align:center"><span class="pill green">✅ Core feature</span></td></tr>
+      <tr><td>Bulk launcher campagne</td><td style="text-align:center"><span class="pill amber">Parziale</span></td><td style="text-align:center"><span class="pill green">✅ Spreadsheet-style</span></td></tr>
+      <tr><td>Alert in tempo reale</td><td style="text-align:center"><span class="pill gray">Solo Slack</span></td><td style="text-align:center"><span class="pill green">✅ Telegram-first</span></td></tr>
+      <tr><td>AI Chat per campagne</td><td style="text-align:center"><span class="pill red">❌ No</span></td><td style="text-align:center"><span class="pill green">✅ Full context AI</span></td></tr>
+      <tr><td>Mobile ready completo</td><td style="text-align:center"><span class="pill amber">Limitato</span></td><td style="text-align:center"><span class="pill green">✅ Full mobile</span></td></tr>
+      <tr><td>Pricing base</td><td style="text-align:center">$99/mese</td><td style="text-align:center td-bold">€79/mese</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight amber">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>La lezione chiave di Revealbot:</strong> le pagine SEO "alternativa a X" e "Wevion vs X" sono tra i canali a più alto ROI per un SaaS in questo spazio. Wevion ha già la pagina Confronta — va espansa con contenuto approfondito, keyword specifiche e tabelle di confronto dettagliate.</div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>03 / Revealbot</span></div>
+</div>
+
+<!-- ══════════ 04 — MERCATO ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Posizionamento</div>
+      <div class="chapter-title">Il mercato e il vantaggio<br>unico di Wevion</div>
+    </div>
+  </div>
+
+  <p>Il mercato del performance marketing su Meta è enorme e in crescita. Il problema che Wevion risolve — <strong>gestire più Business Manager su larga scala</strong> — non era stato affrontato nativamente da nessun competitor prima. Madgicx e Revealbot puntano all'ottimizzazione delle campagne, non alla gestione multi-BM. È un posizionamento differente e difendibile.</p>
+
+  <div class="kpi-strip col4">
+    <div class="kpi purple"><div class="kpi-label">Target primario</div><div class="kpi-value">Affiliati</div><div class="kpi-note">Multi-BM, volume alto, tech-savvy</div></div>
+    <div class="kpi blue"><div class="kpi-label">Target secondario</div><div class="kpi-value">Agenzie</div><div class="kpi-note">Multi-cliente, reporting, team</div></div>
+    <div class="kpi green"><div class="kpi-label">Target terziario</div><div class="kpi-value">E-commerce</div><div class="kpi-note">Multi-catalogo, scaling</div></div>
+    <div class="kpi amber"><div class="kpi-label">Target quaternario</div><div class="kpi-value">Freelancer</div><div class="kpi-note">Efficienza, margini</div></div>
+  </div>
+
+  <div class="section-label">La value proposition — una frase sola, martellata ovunque</div>
+  <div class="vp-box">
+    <p>"Basta saltare tra Business Manager.<br>Tutto il tuo ecosistema Meta Ads in un unico workspace."</p>
+  </div>
+
+  <div class="section-label">Cosa rende Wevion difendibile nel tempo</div>
+  <div class="two-col">
+    <div class="col-box">
+      <div class="col-box-title">Vantaggio tecnico</div>
+      <p>La gestione multi-BM nativa non è una feature che si aggiunge in un pomeriggio. Chi prova a copiarla da Revealbot o Madgicx deve riscrivere architetture. Questo dà a Wevion una finestra di vantaggio.</p>
+    </div>
+    <div class="col-box">
+      <div class="col-box-title">Vantaggio di posizionamento</div>
+      <p>Wevion può "possedere" la categoria "multi-BM management" se la presidia subito con contenuto SEO, community e brand awareness. Chi arriva per secondo in una categoria già presidiata paga 10x di più per acquisire clienti.</p>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>04 / Mercato</span></div>
+</div>
+
+<!-- ══════════ 05 — FASE 1 ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Piano di lancio</div>
+      <div class="chapter-title">Fase 1 — Pre-lancio<br>Settimane 1–4</div>
+    </div>
+  </div>
+
+  <div class="phase blue">
+    <div class="phase-num">1</div>
+    <div class="phase-content">
+      <div class="phase-title">Obiettivo: costruire una lista calda prima di aprire al pubblico</div>
+      <div class="phase-sub">La prima cosa da fare non è lanciare — è creare attesa. Notion e ClickUp avevano entrambi una lista di persone che aspettavano il prodotto prima del giorno zero.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Settimane 1–2 · Trovate i vostri primi 50 beta tester</div>
+  <p>Andate personalmente nelle community dove vivono i vostri utenti ideali. Non con un post promozionale — con valore reale. Il messaggio da mandare non è "prova il nostro tool" ma:</p>
+  <div class="blockquote">"Stiamo costruendo qualcosa per chi gestisce più Business Manager e vorremmo il tuo feedback — ti diamo accesso gratuito per 3 mesi in cambio di 30 minuti di call con noi."</div>
+  <p>I posti giusti per trovare i vostri primi beta tester:</p>
+  <ul class="bullets">
+    <li>Gruppi Facebook: "Media Buying", "Facebook Ads Mastery", "Affiliate Marketing"</li>
+    <li>Community Telegram di performance marketer e affiliati</li>
+    <li>STM Forum — il forum dei super affiliati più importante al mondo</li>
+    <li>LinkedIn: cercate "media buyer", "performance marketing manager", "agency owner"</li>
+  </ul>
+  <p>Fate <strong>50 call</strong>. Imparate tutto. Raccogliete testimonianze reali da usare nel lancio.</p>
+
+  <div class="section-label">Settimane 3–4 · Costruite la waiting list</div>
+  <p>Create una landing page con un solo obiettivo: raccogliere email. Struttura vincente:</p>
+  <ul class="bullets">
+    <li><strong>Headline:</strong> "La piattaforma che i media buyer stavano aspettando. Accesso anticipato."</li>
+    <li><strong>Offerta esclusiva</strong> per chi si iscrive: primo mese gratis o prezzo bloccato forever</li>
+    <li><strong>Social proof:</strong> citate i feedback dei beta tester raccolti nelle prime 2 settimane</li>
+    <li><strong>€500–1.000 di paid ads</strong> su Facebook/IG con target media buyer, agency owner, affiliati</li>
+  </ul>
+
+  <div class="insight blue">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>Obiettivo Fase 1:</strong> 500 email qualificate prima del lancio. Con un target ben definito e €500–1.000 di paid ads è assolutamente raggiungibile. Questa lista è l'asset più prezioso che avrete il giorno del lancio.</div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>05 / Fase 1</span></div>
+</div>
+
+<!-- ══════════ 06 — FASE 2 ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Piano di lancio</div>
+      <div class="chapter-title">Fase 2 — Lancio<br>Settimane 5–8</div>
+    </div>
+  </div>
+
+  <div class="phase green">
+    <div class="phase-num">2</div>
+    <div class="phase-content">
+      <div class="phase-title">Obiettivo: massima visibilità nel giorno zero</div>
+      <div class="phase-sub">Tre canali simultanei il giorno del lancio: Product Hunt, email alla lista, post LinkedIn del founder.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Product Hunt — il vostro grande giorno</div>
+  <p>Preparate il lancio su Product Hunt con almeno 2 settimane di anticipo. Serve:</p>
+  <ul class="bullets">
+    <li>Un <strong>hunter con follower</strong> — cercate qualcuno nel mondo SaaS/marketing con 500+ follower su PH</li>
+    <li>Una <strong>GIF o video demo di 30 secondi</strong> che mostri il bulk launcher in azione: è la feature più wow visivamente</li>
+    <li>Testo di lancio che <strong>inizia con il problema:</strong> "Ogni media buyer che gestisce più di 5 account perde ore a copiare campagne tra BM. Wevion risolve questo."</li>
+    <li>Il giorno del lancio: mobilitate tutti — beta tester, amici, colleghi, lista email — a <strong>votare entro le prime 2 ore</strong> (pesano di più nell'algoritmo PH)</li>
+  </ul>
+  <p>Obiettivo: <strong>top 5 del giorno</strong>. Con 500 persone in lista e 50 beta tester coinvolti è assolutamente realistico.</p>
+
+  <div class="section-label">Email alla lista — offerta esclusiva 48 ore</div>
+  <p>Lo stesso giorno del Product Hunt, mandate l'email alla lista con un'offerta esclusiva valida solo 48 ore: <strong>primo mese a €29 invece di €79</strong>. La scarcity reale converte. Chi è in lista si aspetta un trattamento speciale — dategliene uno vero.</p>
+
+  <div class="section-label">LinkedIn — il canale del founder</div>
+  <p>Il canale con il ROI più alto in questa fase non è la pagina aziendale — è il profilo personale del founder. Un post onesto e diretto tipo:</p>
+  <div class="blockquote">"Abbiamo costruito Wevion perché gestire 20 Business Manager su Meta era un incubo. Oggi lanciamo. Ecco cosa abbiamo imparato in 12 mesi di sviluppo, cosa abbiamo sbagliato e cosa ha funzionato..."</div>
+
+  <div class="insight green">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>Perché LinkedIn del founder funziona:</strong> i post personali dei founder hanno una reach organica enormemente superiore alle pagine aziendali. Un buon post può fare 50.000–200.000 impression a zero costo. È il canale con il ROI più alto disponibile in Fase 2.</div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>06 / Fase 2</span></div>
+</div>
+
+<!-- ══════════ 07 — FASE 3 ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Piano di lancio</div>
+      <div class="chapter-title">Fase 3 — Post-lancio<br>Settimane 9–16</div>
+    </div>
+  </div>
+
+  <div class="phase amber">
+    <div class="phase-num">3</div>
+    <div class="phase-content">
+      <div class="phase-title">Obiettivo: da trial a paganti + costruire il motore organico</div>
+      <div class="phase-sub">La conversione del trial, il partner program e il contenuto SEO che lavora per voi 24/7.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Convertire i trial in paganti — il momento critico</div>
+  <p>Il momento più critico è tra il <strong>giorno 7 e il giorno 10</strong> del trial. Serve un'email automatica che mostri quanto tempo hanno risparmiato con dati reali:</p>
+  <div class="blockquote">"In 7 giorni hai lanciato X campagne su Y account. Con il metodo manuale ti avrebbe preso Z ore. Il tuo piano Pro parte da €79/mese."</div>
+  <p>I numeri reali dell'utente convertono meglio di qualsiasi copy generico. Implementate il tracking di queste metriche dal giorno zero.</p>
+
+  <div class="section-label">Partner program — i vostri ambassador</div>
+  <p>Tra i beta tester troverete 5–10 persone che amano davvero il prodotto. Quelle sono le vostre pedine più preziose. Offrite loro:</p>
+  <ul class="bullets">
+    <li>30% di commissione ricorrente per ogni cliente che portano</li>
+    <li>Accesso lifetime al piano Pro</li>
+    <li>Badge "Wevion Expert" da mettere sul profilo LinkedIn e social</li>
+    <li>In cambio: un post LinkedIn, un tutorial YouTube o una menzione nella loro newsletter</li>
+  </ul>
+
+  <div class="insight purple">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>Perché il partner program funziona:</strong> un media buyer con 5.000 follower qualificati vale più di €2.000 in paid ads. Il programma Notion Pros ricevette 400 candidature al primo giorno. Voi avete già la pagina Partner sul sito — attivate il programma subito dopo il lancio.</div>
+  </div>
+
+  <div class="section-label">SEO e contenuto — il motore a lungo termine</div>
+  <p>Iniziate subito anche se i risultati arrivano in 3–6 mesi. Le keyword prioritarie per Wevion:</p>
+  <table class="data-table">
+    <thead><tr><th>Keyword</th><th>Intent</th><th>Priorità</th></tr></thead>
+    <tbody>
+      <tr><td>gestire più business manager meta</td><td>Problema specifico</td><td class="td-red">🔴 Alta</td></tr>
+      <tr><td>bulk launcher facebook ads</td><td>Feature search</td><td class="td-red">🔴 Alta</td></tr>
+      <tr><td>alternativa madgicx</td><td>Comparazione competitor</td><td class="td-red">🔴 Alta</td></tr>
+      <tr><td>alternativa revealbot</td><td>Comparazione competitor</td><td class="td-red">🔴 Alta</td></tr>
+      <tr><td>automazione campagne meta</td><td>Soluzione generale</td><td class="td-blue">🟡 Media</td></tr>
+      <tr><td>facebook ads multi account tool</td><td>Soluzione generale</td><td class="td-blue">🟡 Media</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>07 / Fase 3</span></div>
+</div>
+
+<!-- ══════════ 08 — BUDGET ══════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <div class="chapter-num">08</div>
+    <div class="chapter-titles">
+      <div class="chapter-eyebrow">Budget e azioni immediate</div>
+      <div class="chapter-title">€5.000 distribuiti + le 3 cose<br>da fare questa settimana</div>
+    </div>
+  </div>
+
+  <div class="section-label">Distribuzione budget €5.000</div>
+  <table class="data-table">
+    <thead><tr><th style="width:38%">Voce</th><th style="width:13%;text-align:right">Budget</th><th style="width:17%;text-align:right">Quando</th><th>Obiettivo</th></tr></thead>
+    <tbody>
+      <tr><td>Paid ads waiting list (FB/IG)</td><td class="td-right">€1.500</td><td class="td-right">Sett. 3–4</td><td>500 email pre-lancio</td></tr>
+      <tr><td>Video demo / GIF per Product Hunt</td><td class="td-right">€500</td><td class="td-right">Sett. 4</td><td>Asset principale lancio PH</td></tr>
+      <tr><td>Paid ads post-lancio</td><td class="td-right">€2.000</td><td class="td-right">Sett. 6–10</td><td>Amplificare conversioni validate</td></tr>
+      <tr><td>Tool, landing page, setup tecnico</td><td class="td-right">€500</td><td class="td-right">Sett. 1</td><td>Infrastruttura base</td></tr>
+      <tr><td>Riserva</td><td class="td-right">€500</td><td class="td-right">—</td><td>Opportunità / emergenze</td></tr>
+    </tbody>
+    <tbody><tr class="total"><td>Totale</td><td class="td-right">€5.000</td><td class="td-right">—</td><td>—</td></tr></tbody>
+  </table>
+
+  <div class="insight amber">
+    <div class="insight-bar"></div>
+    <div class="insight-body"><strong>Nota critica:</strong> i €2.000 di paid ads post-lancio vanno spesi solo dopo aver validato organicamente il messaggio. Prima capite cosa converte con i beta tester e il lancio organico — poi mettete soldi sopra. Bruciare budget su un messaggio non validato è lo spreco più comune nei lanci SaaS.</div>
+  </div>
+
+  <div class="section-label" style="margin-top:28px">Le 3 cose da fare questa settimana</div>
+
+  <div class="action-step">
+    <div class="action-num">1</div>
+    <div class="action-content">
+      <div class="action-title">Identificate 50 media buyer e iniziate le call</div>
+      <div class="action-body">Andate nelle community (Facebook groups, Telegram, LinkedIn, STM Forum) e contattate personalmente 50 media buyer o agency owner. Offrite accesso gratuito per 3 mesi in cambio di 30 minuti di feedback. Ogni call vale oro: imparate il linguaggio dei vostri clienti, capite i pain point reali, raccogliete le prime testimonianze.</div>
+    </div>
+  </div>
+
+  <div class="action-step">
+    <div class="action-num">2</div>
+    <div class="action-content">
+      <div class="action-title">Create la landing page della waiting list</div>
+      <div class="action-body">Una pagina semplice con headline forte, 3 bullet point sul valore, form di iscrizione. Offerta esclusiva per i primi 500 iscritti: primo mese gratis o prezzo bloccato. Aggiungetela al sito principale come banner. Iniziate subito a raccogliere email — ogni giorno senza lista è un giorno perso.</div>
+    </div>
+  </div>
+
+  <div class="action-step">
+    <div class="action-num">3</div>
+    <div class="action-content">
+      <div class="action-title">Attivate il profilo LinkedIn del founder</div>
+      <div class="action-body">Create o ottimizzate il profilo LinkedIn del founder con focus su Wevion. Iniziate subito a postare: 1 post a settimana sui problemi dei media buyer, sull'esperienza di costruire Wevion, su insight del settore. Non promozione — valore. È il canale con il ROI più alto disponibile a budget zero.</div>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>Wevion · Piano di Lancio Strategico 2026</span><span>08 / Budget & Azioni</span></div>
+</div>
+
+<!-- ══════════ CLOSING ══════════ -->
+<div class="closing">
+  <p class="closing-quote">"Il lancio perfetto non esiste. Quello che esiste è un lancio ben preparato, con una lista calda, un messaggio chiaro e una community che aspetta. Notion e ClickUp non erano perfetti il giorno del lancio — erano pronti."</p>
+  <div class="closing-attr">Wevion · Piano di Lancio Strategico 2026 · wevion.ai</div>
+</div>
+
+</div>
+</body>
+</html>
